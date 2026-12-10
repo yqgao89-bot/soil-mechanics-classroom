@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从达西定律到基坑涌水量和井群试抽的土力学教学算例。"><title>圆形基坑涌水量与降排水设计｜土力学</title><link rel="stylesheet" href="style.css"><script src="calc.js" defer></script></head><body>
+<header class="sitebar"><div class="shell"><a class="brand" href="./">土力学教学</a><a class="back" href="./#catalog">← 课程目录</a></div></header>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow">土的渗透性 / 工程应用</p><h1>圆形基坑涌水量<br>与降排水设计</h1><p class="lede">每小时进多少水？需要几口井？抽水流量够了，下一层就能挖吗？从达西定律出发，把这三个问题连起来。</p><a class="button" href="#compute">动手算一算 ↓</a></div><figure class="hero-figure"><img src="assets/section.png" style="width:100%;height:auto;display:block" alt="圆形基坑半剖面：外侧水头较高，地下水径向流向基坑"></figure></section>
+<nav class="jump" aria-label="本课导航"><a href="#model">01 模型</a><a href="#derive">02 推导</a><a href="#compute">03 计算</a><a href="#wells">04 井群</a><a href="#work">05 施工</a><a href="#check">06 自测</a></nav>
+<section id="model" class="module">
+<div class="module-head"><span class="num">01</span><h2>把工程问题简化为径向渗流</h2></div>
+<div class="two"><div><p>以虎门二桥坭洲水道桥锚碇基坑为背景。教学计算另用一个圆形模型：均质、各向同性的潜水含水层，底部为水平隔水层，忽略止水墙影响及模型区内的面补给，采用稳态、轴对称渗流近似。</p><p>以隔水底板为共同高程基准。坑边半径为 <span class="formula"><i>r</i><sub>0</sub></span>，外侧定水头边界半径为 <span class="formula"><i>r</i><sub>e</sub></span>，两处饱和厚度分别为 <span class="formula"><i>h</i><sub>0</sub></span>、<span class="formula"><i>H</i></span>。外边界半径从坑心量起，不是从坑边量起。</p></div><div class="note">工程背景与算例分开：下文的水文参数、试抽结果和井位均为教学设定，不是虎门二桥现场记录，也不能直接用作施工设计。</div></div>
+</section>
+<section id="derive" class="module">
+<div class="module-head"><span class="num">02</span><h2>从达西定律推导涌水量</h2></div>
+<div class="two"><div><p>在距坑心 <i>r</i> 的位置，水穿过的是一个圆柱侧面，过水面积等于周长乘饱和厚度。按杜比近似取渗流近似水平，令流向坑内的流量为正，则水力梯度大小为 d<i>h</i>/d<i>r</i>。稳态时每个圆柱侧面通过的总流量相同。</p><div class="eq"><i>A</i>(<i>r</i>) = 2π<i>r h</i>(<i>r</i>)</div><div class="eq"><i>Q</i> = <i>kAi</i> = <i>k</i>·2π<i>rh</i>·d<i>h</i>/d<i>r</i></div>
+<div class="eq"><math aria-label="Q乘以从r零到r e的积分dr除以r，等于二倍圆周率k乘以从h零到H的积分h dh"><mi>Q</mi><msubsup><mo>∫</mo><msub><mi>r</mi><mn>0</mn></msub><msub><mi>r</mi><mi>e</mi></msub></msubsup><mfrac><mrow><mi mathvariant="normal">d</mi><mi>r</mi></mrow><mi>r</mi></mfrac><mo>=</mo><mn>2</mn><mi>π</mi><mi>k</mi><msubsup><mo>∫</mo><msub><mi>h</mi><mn>0</mn></msub><mi>H</mi></msubsup><mi>h</mi><mi mathvariant="normal">d</mi><mi>h</mi></math></div>
+<div class="eq"><i>Q</i> = π<i>k</i>(<i>H</i>² − <i>h</i><sub>0</sub>²) / ln(<i>r</i><sub>e</sub>/<i>r</i><sub>0</sub>)</div></div><figure class="fig"><img src="assets/section.png" width="1800" height="880" alt="从坑心向外的半剖面显示饱和厚度随半径改变，水向坑内渗流"><figcaption>图1　径向剖面。过水断面是圆柱侧面，不是坑底圆面积。</figcaption></figure></div>
+</section>
+<section id="compute" class="module">
+<div class="module-head"><span class="num">03</span><h2>把参数代进去</h2></div>
+<p>默认值沿用课堂：<i>r</i><sub>0</sub>=45m、<i>r</i><sub>e</sub>=135m、<i>H</i>=20m、<i>h</i><sub>0</sub>=14m、<i>k</i>=2m/d。算得约1,167m³/d，也就是约48.61m³/h。</p>
+<div class="lab"><form id="inputs">
+<div class="form"><label>坑边半径 <span><i>r</i><sub>0</sub>（m）</span><input name="r0" type="number" value="45" step="any" required></label><label>外边界半径 <span><i>r</i><sub>e</sub>（m）</span><input name="re" type="number" value="135" step="any" required></label><label>外边界饱和厚度 <span><i>H</i>（m）</span><input name="H" type="number" value="20" step="any" required></label><label>坑边饱和厚度 <span><i>h</i><sub>0</sub>（m）</span><input name="h" type="number" value="14" step="any" required></label><label>渗透系数 <span><i>k</i>（m/d）</span><input name="k" type="number" value="2" step="any" required></label><label>单井有效出水量（m³/h）<input name="q" type="number" value="10" step="any" required></label><label>能力预留（教学假设，%）<input name="reserve" type="number" value="20" step="any" required></label></div>
+<div class="actions"><button type="submit">计算</button><button class="secondary" type="reset">恢复课堂数据</button></div><p id="error" role="alert"></p>
+</form><div class="results" aria-live="polite"><div>稳态涌水量<strong id="flow">48.61</strong>m³/h</div><div>所需抽排能力<strong id="demand">58.34</strong>m³/h</div><div>初估工作井<strong id="count">6</strong>口</div></div><p id="equation-result" style="margin:12px 0 0"></p></div>
+<p class="note">稳态涌水量是维持目标水位时的补给流量，不是降水初期的抽水量。初期还要考虑含水层释水，实际抽排能力须结合降深、井损及试抽结果校核。</p>
+</section>
+<section id="wells" class="module">
+<div class="module-head"><span class="num">04</span><h2>用涌水量初选降水井</h2></div>
+<div class="two"><div><ol class="step"><li><strong>定能力：</strong>课堂假定单井有效出水量10m³/h、预留20%抽排能力。20%只是算例假设，不是通用规范值。</li><li><strong>初估井数：</strong>所需抽排能力约58.3m³/h，除以10后向上取整，得到6口工作井；备用泵和应急电源另配。</li><li><strong>试抽复核：</strong>单井能力来自含水层和井本身的试抽表现，不是水泵铭牌流量。群井要复核总流量、控制点降深、井间干扰及坑外影响，不能只用除法定井位。</li></ol></div><figure class="fig"><img src="assets/wells.png" width="1480" height="1020" alt="算例的六口降水井沿基坑周边布置，另画两处观测点"><figcaption>图2　算例井位示意。示意位置不作施工定案。</figcaption></figure></div>
+</section>
+<section id="work" class="module">
+<div class="module-head"><span class="num">05</span><h2>把方案落实到分层施工</h2></div>
+<ol class="step"><li><strong>施工准备：</strong>依据勘察与抽水试验确定井深、滤管及观测点；核实坑外变形风险、排水去向与排放要求。成井、洗井，接通集水管路和备用电源。</li><li><strong>群井试抽：</strong>记录单井与群井流量、坑内外水位和周边沉降，检查井间干扰。实测不符时复核参数和能力，必要时调整布置。</li><li><strong>分层开挖：</strong>先降到该层控制水位，经核查后再开挖。持续监测，下一层重复“先降水、后开挖”；按设计条件停抽和封井。</li></ol>
+<p class="note"><strong>流量够，水位却不够：</strong>假定群井已抽到60m³/h，但控制点水位仍为14.3m，高于目标14.0m，不能进入下一层开挖。现场同时看排量和目标水位，不能只看泵抽了多少。</p>
+</section>
+<section id="check" class="module"><div class="module-head"><span class="num">06</span><h2>课堂自测</h2></div>
+<details><summary>为什么过水面积不是 π<i>r</i>²？</summary><p>水从四周向坑内径向流动，穿过的是垂直于流向的圆柱侧面，周长2π<i>r</i>乘当地饱和厚度<i>h</i>才是过水面积。</p></details>
+<details><summary>如果单井有效流量降到8m³/h，要初估几口井？</summary><p>约58.34÷8=7.29，向上取整为8口。这是流量能力初估，方案仍需群井试抽验证水位。</p></details>
+<details><summary>现场有止水墙、土层分层时，可以直接套用吗？</summary><p>不能。止水墙、土层非均质、外侧补给及瞬态降深都可能改变渗流路径与流量，需要按实际边界建模并用监测数据复核。</p></details>
+</section></main>
+<footer><div class="shell">课堂材料，不作为施工设计依据。<br>试抽与监测延伸阅读：<a href="https://www.publications.usace.army.mil/Portals/76/ETL%201110-2-586%20Change%201.pdf#page=175">USACE《Dewatering: Methods, Evaluation, Design, and Monitoring》§7.3.1</a></div></footer>
+</body></html>
